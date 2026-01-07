@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Prediction Terminal</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ff88;
+  font-family: "Courier New", monospace;
+}
+.terminal{
+  width:360px;
+  height:600px;
+  border:1px solid #00ff88;
+  margin:auto;
+  margin-top:20px;
+  padding:10px;
+  overflow-y:auto;
+  box-shadow:0 0 25px #00ff88;
+}
+input,button{
+  width:100%;
+  background:black;
+  color:#00ff88;
+  border:1px solid #00ff88;
+  padding:8px;
+  margin-top:8px;
+  font-family:inherit;
+}
+button{cursor:pointer}
+.line{margin:4px 0}
+.hidden{display:none}
+.blink{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="terminal" id="term">
+  <div class="line">SECURE COLOUR TRADING TERMINAL v3.9</div>
+  <div class="line">----------------------------------</div>
+
+  <div id="uidBox">
+    <div class="line">ENTER USER UID :</div>
+    <input id="uid">
+    <button onclick="start()">INITIATE CONNECTION</button>
+  </div>
+
+  <div id="periodBox" class="hidden">
+    <div class="line">ENTER PERIOD NUMBER :</div>
+    <input id="period">
+    <button onclick="hackResult()">EXECUTE ALGORITHM</button>
+  </div>
+</div>
+
+<script>
+const term = document.getElementById("term");
+
+function beep(){
+  let ctx=new AudioContext();
+  let o=ctx.createOscillator();
+  o.frequency.value=500;
+  o.type="square";
+  o.connect(ctx.destination);
+  o.start();
+  setTimeout(()=>o.stop(),80);
+}
+
+function add(text,delay=0){
+  setTimeout(()=>{
+    let d=document.createElement("div");
+    d.className="line";
+    d.innerText=text;
+    term.appendChild(d);
+    term.scrollTop=term.scrollHeight;
+    beep();
+  },delay);
+}
+
+function start(){
+  document.getElementById("uidBox").classList.add("hidden");
+
+  add("CONNECTING TO MAIN NODE...",500);
+  add("SCANNING USER UID...",1200);
+  add("UID VERIFIED ✔",1900);
+  add("LOCATING SERVER IP 192.168."+rand(10,99)+"."+rand(10,99),2600);
+  add("HANDSHAKE ACCEPTED",3300);
+  add("ACCESS LEVEL : ROOT",4000);
+  add("SERVER CONNECTED SUCCESSFULLY",4700);
+  add("----------------------------------",5200);
+
+  setTimeout(()=>{
+    document.getElementById("periodBox").classList.remove("hidden");
+  },5500);
+}
+
+function hackResult(){
+  document.getElementById("periodBox").classList.add("hidden");
+
+  add("FETCHING PERIOD DATA...",500);
+  add("MATCHING ROUND HASH...",1300);
+  add("DECRYPTING ENCRYPTION LAYER...",2100);
+  add("SERVER RESPONSE RECEIVED",3000);
+  add("INJECTING PREDICTION MODULE...",3800);
+
+  setTimeout(showResult,4600);
+}
+
+function showResult(){
+  let num = rand(0,9);
+  let size = num>=5 ? "BIG" : "SMALL";
+  let color = (num==0||num==5)?"VIOLET":(num%2==0?"GREEN":"RED");
+
+  add("----------------------------------");
+  add("RESULT STATUS : FOUND ✔");
+  add("NUMBER  => "+num);
+  add("SIZE    => "+size);
+  add("COLOUR  => "+color);
+  add("----------------------------------");
+  add("SESSION LOCKED <PRESS CTRL+C>",0);
+}
+
+function rand(a,b){
+  return Math.floor(Math.random()*(b-a+1))+a;
+}
+</script>
+
+</body>
+</html>
